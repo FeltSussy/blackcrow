@@ -1,9 +1,13 @@
-- name: Create release archive
-  run: |
-    tar \
-      --create \
-      --gzip \
-      --file=/tmp/blackcrow-release.tar.gz \
-      --exclude-from=.deployignore \
-      --directory=. \
-      .
+./.git
+./.github
+./node_modules
+./tests
+./storage
+./.env
+./.env.*
+./.deployignore
+./phpunit.xml
+./README.md
+./AGENTS.md
+./CLAUDE.md
+./workflows
