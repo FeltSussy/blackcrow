@@ -5,6 +5,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   build:
@@ -52,10 +53,56 @@ jobs:
             --directory=. \
             .
 
-      - name: Verify release archive
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ secrets.TS_AUDIENCE }}
+          tags: tag:ci
+
+      - name: Configure SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
         run: |
-          tar -tzf /tmp/blackcrow-release.tar.gz > /tmp/release-files.txt
+          umask 077
+          mkdir -p ~/.ssh
 
-          head -n 30 /tmp/release-files.txt
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/blackcrow_ci
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
 
-          test -f /tmp/blackcrow-release.tar.gz
+      - name: Create release directory
+        env:
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          ssh \
+            -i ~/.ssh/blackcrow_ci \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o BatchMode=yes \
+            deploy@100.81.51.24 \
+            "mkdir -p /var/www/blackcrow/releases/$RELEASE_SHA"
+
+      - name: Upload release archive
+        env:
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          scp \
+            -i ~/.ssh/blackcrow_ci \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o BatchMode=yes \
+            /tmp/blackcrow-release.tar.gz \
+            deploy@100.81.51.24:/var/www/blackcrow/releases/$RELEASE_SHA/release.tar.gz
+
+      - name: Extract release
+        env:
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          ssh \
+            -i ~/.ssh/blackcrow_ci \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o BatchMode=yes \
+            deploy@100.81.51.24 \
+            "cd /var/www/blackcrow/releases/$RELEASE_SHA && tar -xzf release.tar.gz && rm release.tar.gz"
