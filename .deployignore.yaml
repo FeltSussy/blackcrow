@@ -1,0 +1,9 @@
+- name: Create release archive
+  run: |
+    tar \
+      --create \
+      --gzip \
+      --file=/tmp/blackcrow-release.tar.gz \
+      --exclude-from=.deployignore \
+      --directory=. \
+      .

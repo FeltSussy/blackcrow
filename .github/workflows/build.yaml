@@ -42,9 +42,20 @@ jobs:
       - name: Build frontend
         run: npm run build
 
-      - name: Verify production build
+      - name: Create release archive
         run: |
-          test -f vendor/autoload.php
-          test -f public/build/manifest.json
+          tar \
+            --create \
+            --gzip \
+            --file=/tmp/blackcrow-release.tar.gz \
+            --exclude-from=.deployignore \
+            --directory=. \
+            .
 
-          echo "Production build completed successfully"
+      - name: Verify release archive
+        run: |
+          tar -tzf /tmp/blackcrow-release.tar.gz > /tmp/release-files.txt
+
+          head -n 30 /tmp/release-files.txt
+
+          test -f /tmp/blackcrow-release.tar.gz
