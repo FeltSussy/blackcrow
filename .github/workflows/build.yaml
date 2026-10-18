@@ -21,9 +21,30 @@ jobs:
           extensions: mbstring, xml, curl, zip, bcmath, pdo_pgsql, pdo_sqlite
           coverage: none
 
-      - name: Check environment
+      - name: Install Composer dependencies
         run: |
-          php -v
-          composer --version
-          node --version
-          npm --version
+          composer install \
+            --no-dev \
+            --prefer-dist \
+            --optimize-autoloader \
+            --no-interaction \
+            --no-scripts
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Verify production build
+        run: |
+          test -f vendor/autoload.php
+          test -f public/build/manifest.json
+
+          echo "Production build completed successfully"
