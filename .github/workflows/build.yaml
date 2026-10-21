@@ -23,13 +23,7 @@ jobs:
           coverage: none
 
       - name: Install Composer dependencies
-        run: |
-          composer install \
-            --no-dev \
-            --prefer-dist \
-            --optimize-autoloader \
-            --no-interaction \
-            --no-scripts
+        run: composer install --no-dev
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -71,18 +65,6 @@ jobs:
           printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/blackcrow_ci
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
 
-      - name: Create release directory
-        env:
-          RELEASE_SHA: ${{ github.sha }}
-        run: |
-          ssh \
-            -i ~/.ssh/blackcrow_ci \
-            -o IdentitiesOnly=yes \
-            -o StrictHostKeyChecking=yes \
-            -o BatchMode=yes \
-            deploy@100.81.51.24 \
-            "mkdir -p /var/www/blackcrow/releases/$RELEASE_SHA"
-
       - name: Upload release archive
         env:
           RELEASE_SHA: ${{ github.sha }}
@@ -93,9 +75,9 @@ jobs:
             -o StrictHostKeyChecking=yes \
             -o BatchMode=yes \
             /tmp/blackcrow-release.tar.gz \
-            deploy@100.81.51.24:/var/www/blackcrow/releases/$RELEASE_SHA/release.tar.gz
+            deploy@100.81.51.24:/var/www/blackcrow/incoming/$RELEASE_SHA.tar.gz
 
-      - name: Extract release
+      - name: Run deploy script
         env:
           RELEASE_SHA: ${{ github.sha }}
         run: |
@@ -104,5 +86,5 @@ jobs:
             -o IdentitiesOnly=yes \
             -o StrictHostKeyChecking=yes \
             -o BatchMode=yes \
-            deploy@100.81.51.24 \
-            "cd /var/www/blackcrow/releases/$RELEASE_SHA && tar -xzf release.tar.gz && rm release.tar.gz"
+            deploy@100.81.51.24 "bash -s $RELEASE_SHA" < scripts/deploy.sh
+            
