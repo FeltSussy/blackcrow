@@ -17,6 +17,7 @@ if [ ! -d "$RELEASE" ]; then
 
     ln -s "$BASE_DIR/shared/.env" "$TEMP/.env"
     ln -s "$BASE_DIR/shared/storage" "$TEMP/storage"
+    ln -s "$BASE_DIR/shared/storage/app/public" "$TEMP/public/storage"
 
     mv "$TEMP" "$RELEASE"
 fi

@@ -87,4 +87,3 @@ jobs:
             -o StrictHostKeyChecking=yes \
             -o BatchMode=yes \
             deploy@100.81.51.24 "bash -s $RELEASE_SHA" < scripts/deploy.sh
-            

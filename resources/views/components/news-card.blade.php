@@ -1,8 +1,8 @@
 @props(['article'])
 
 @php
-    $hasImage = !empty($article['image']);
-    $hasText = !empty($article['excerpt']);
+    $hasImage = !empty($article['image_path']);
+    $hasText = !empty($article['content']);
 @endphp
 
 <article
@@ -41,7 +41,7 @@
 
             @if ($hasText)
                 <p class="mt-4 text-sm leading-relaxed text-neutral-600">
-                    {{ \Illuminate\Support\Str::limit($article['excerpt'], 160) }}
+                    {{ $article->excerpt }}
                 </p>
             @endif
 
