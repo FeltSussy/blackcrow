@@ -22,6 +22,11 @@ if [ ! -d "$RELEASE" ]; then
     mv "$TEMP" "$RELEASE"
 fi
 
+(
+cd "$RELEASE"
+php artisan migrate --force
+)
+
 rm -f "$BASE_DIR/.current-next"
 ln -s "$RELEASE" "$BASE_DIR/.current-next"
 mv -Tf "$BASE_DIR/.current-next" "$BASE_DIR/current"
