@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Public;
 
 use App\Models\Article;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
 
 class HomeController extends Controller
 {
@@ -92,6 +93,6 @@ class HomeController extends Controller
             ->limit(3)
             ->get();
 
-        return view('home', compact('slides', 'articles', 'products'));
+        return view('public.home', compact('slides', 'articles', 'products'));
     }
 }

@@ -1,14 +1,19 @@
+@props([
+    'title' => 'Blackcrow',
+    'description' => 'Blackcrow — материалы для nail-индустрии',
+])
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>@yield('title', 'Blackcrow')</title>
+    <title>{{ $title }}</title>
 
     <meta
         name="description"
-        content="@yield('description', 'Blackcrow — материалы для nail-индустрии')"
+        content="{{ $description }}"
     >
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,13 +29,13 @@
 
 <body class="min-h-screen">
 
-    <x-header />
+    <x-public.header />
 
     <main>
-        @yield('content')
+        {{ $slot }}
     </main>
 
-    <x-footer />
+    <x-public.footer />
 
 </body>
 </html>
