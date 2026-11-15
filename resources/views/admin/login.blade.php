@@ -1,4 +1,4 @@
-<x-admin.layouts.app title="Вход — Blackcrow">
+<x-admin.layouts.guest title="Вход — Blackcrow">
 
     <main class="flex min-h-screen items-center justify-center px-5 py-12">
 
@@ -34,7 +34,7 @@
                 <div class="space-y-6">
 
                     <form
-                        action="{{ route('admin.login.store') }}"
+                        action="{{ route('admin.login.authenticate') }}"
                         method="POST"
                         class="space-y-6"
                     >
@@ -142,4 +142,4 @@
 
     </main>
 
-</x-admin.layouts.app>
+</x-admin.layouts.guest>
