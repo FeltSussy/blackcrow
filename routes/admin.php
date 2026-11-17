@@ -3,7 +3,7 @@
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\LoginController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Admin\DashboardController;
 
 Route::prefix('admin')->name('admin.')->group(function () {
         Route::middleware('guest')->group(function () {

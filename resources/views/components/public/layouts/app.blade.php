@@ -29,13 +29,13 @@
 
 <body class="min-h-screen">
 
-    <x-public.header />
+    <x-public.components.header />
 
     <main>
         {{ $slot }}
     </main>
 
-    <x-public.footer />
+    <x-public.components.footer />
 
 </body>
 </html>

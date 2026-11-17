@@ -35,12 +35,12 @@
         class="flex h-screen overflow-hidden"
     >
         {{-- Sidebar --}}
-        <x-admin.sidebar />
+        <x-admin.components.sidebar />
 
         {{-- Main area --}}
         <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
 
-            <x-admin.header />
+            <x-admin.components.header />
 
             <main class="flex-1 overflow-y-auto p-6 lg:p-10">
                 {{ $slot }}

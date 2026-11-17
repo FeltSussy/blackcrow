@@ -3,7 +3,7 @@
 >
 
     {{-- Hero --}}
-    <x-public.hero-slider :slides="$slides" />
+    <x-public.components.hero-slider :slides="$slides" />
 
     {{-- News --}}
     <section class="page-container mt-20">
@@ -28,7 +28,7 @@
         <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
 
             @foreach ($articles as $article)
-                <x-public.news-card :article="$article" />
+                <x-public.components.news-card :article="$article" />
             @endforeach
 
         </div>
@@ -58,7 +58,7 @@
         <div class="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
 
             @foreach ($products as $product)
-                <x-public.product-card :product="$product" />
+                <x-public.components.product-card :product="$product" />
             @endforeach
 
         </div>

@@ -1,7 +1,7 @@
 <?php
 
-use App\Providers\AppServiceProvider;
+use App\Providers\NavigationViewProvider;
 
 return [
-    AppServiceProvider::class,
+    NavigationViewProvider::class,
 ];

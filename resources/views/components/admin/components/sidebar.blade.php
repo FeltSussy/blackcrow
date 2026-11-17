@@ -1,38 +1,3 @@
-@php
-    $navigation = [
-        [
-            'label' => 'Главная',
-            'route' => 'admin.dashboard',
-            'icon' => 'dashboard',
-        ],
-        [
-            'label' => 'Новости',
-            'route' => 'admin.articles.index',
-            'icon' => 'news',
-        ],
-        [
-            'label' => 'Продукция',
-            'route' => null,
-            'icon' => 'products',
-        ],
-        [
-            'label' => 'Главный баннер',
-            'route' => null,
-            'icon' => 'banner',
-        ],
-        [
-            'label' => 'Города',
-            'route' => null,
-            'icon' => 'cities',
-        ],
-        [
-            'label' => 'Менеджеры',
-            'route' => null,
-            'icon' => 'managers',
-        ],
-    ];
-@endphp
-
 <aside
     class="flex h-screen shrink-0 flex-col border-r border-neutral-200 bg-white
         transition-all duration-300"
@@ -74,7 +39,7 @@
     {{-- Navigation --}}
     <nav class="flex-1 space-y-1 overflow-y-auto px-3 py-6">
 
-        @foreach ($navigation as $item)
+        @foreach ($items as $item)
 
             @php
                 $routeExists = $item['route']
