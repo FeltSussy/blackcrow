@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Article;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreArticleRequest;
+use App\Services\Admin\ArticleService;
 
 class ArticleController extends Controller
 {
@@ -23,15 +25,23 @@ class ArticleController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.articles.create');
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(
+        StoreArticleRequest $request,
+        ArticleService $service
+    )
     {
-        //
+        // $result = $service->store($request->validated());
+
+
+
+        $validated = $request->validated();
+        return dd($validated);
     }
 
     /**

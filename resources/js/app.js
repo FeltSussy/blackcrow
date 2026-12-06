@@ -43,3 +43,38 @@ Alpine.data('heroSlider', (slidesCount) => ({
 }));
 
 Alpine.start();
+
+import Editor from '@toast-ui/editor';
+import '@toast-ui/editor/dist/toastui-editor.css';
+
+document.addEventListener('DOMContentLoaded', () => {
+    const element = document.querySelector('#article-editor');
+
+    if (!element) {
+        return;
+    }
+
+    const content = document.querySelector('#article-content');
+    const form = document.querySelector('#article-create-form');
+
+    const editor = new Editor({
+        el: element,
+        height: '480px',
+        initialEditType: 'wysiwyg',
+        previewStyle: 'vertical',
+        hideModeSwitch: true,
+        initialValue: content.value,
+        usageStatistics: false,
+        toolbarItems: [
+            ['heading', 'bold', 'italic', 'strike'],
+            ['hr', 'quote'],
+            ['ul', 'ol', 'task'],
+            ['table', 'link'],
+            ['code', 'codeblock'],
+        ],
+    });
+
+    form.addEventListener('submit', () => {
+        content.value = editor.getMarkdown();
+    });
+});

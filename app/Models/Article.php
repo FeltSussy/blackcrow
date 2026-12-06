@@ -9,6 +9,7 @@ use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Database\Factories\ArticleFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['title', 'image_path', 'content'])]
 #[UseFactory(ArticleFactory::class)]
@@ -26,5 +27,10 @@ class Article extends Model
                     preserveWords: true
                 )
         );
+    }
+
+    public function images(): HasMany
+    {
+        return $this->hasMany(ArticleImage::class);
     }
 }
